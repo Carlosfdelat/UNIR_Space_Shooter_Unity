@@ -89,5 +89,18 @@ Evidencias: capturas reales de selección de láseres, Inspector del proyectil y
 - Evidencia real: Inspector de EnemyProjectile y captura de Game con disparos de ambos bandos. No hay captura de Console para la pérdida de vida; las pruebas se basan en confirmación del usuario.
 - Commit funcional `814f50e`: Implement enemy shooting, projectile factions and player health system. 10 archivos, +537/-26; push confirmado, rama main sincronizada y árbol limpio.
 
+## Hito 10 — HUD y sistema de puntuación (06/12/2026)
+
+- HUDCanvas en Screen Space - Overlay; Canvas Scaler en Scale With Screen Size, referencia 1920 × 1080 y Match 0.5. TopBar superior de altura 100.
+- HealthSlider no interactivo, rango 0–100, sin tirador; fondo #394151 y relleno #35C875. Se corrigieron los márgenes Left y Right de Fill de -5 a 0. El usuario confirmó el funcionamiento visual del slider.
+- HealthLabel, HealthText, ScoreLabel, ScoreText, KillsLabel y KillsText mediante TextMeshPro. Vida a la izquierda, puntuación centrada y eliminados a la derecha.
+- GameManager.cs: Singleton de escena inicializado en Awake, Score y Kills con escritura privada, RegisterEnemyKill incrementa ambos contadores; 100 puntos por enemigo por defecto.
+- EnemyHealth.cs: TakeDamage(int damage, bool awardPoints = true) y Die(bool awardPoints); isDead protege contra contabilización duplicada. PlayerHealth.cs llama a enemy.TakeDamage(int.MaxValue, false) al colisionar, para no otorgar puntos por esa causa.
+- HUDController.cs asociado a HUDCanvas; cinco referencias verificadas visualmente en Inspector: PlayerHealth, HealthSlider, HealthText, ScoreText y KillsText. Actualización por fotograma mediante Update; formatos D6 y D2 para puntuación y eliminados. El HUD permanece activo al desactivar Player.
+- Evidencia real de partida: vida 10/100, relleno aproximadamente al 10 %, puntuación 001600 y 16 eliminados; Console muestra Score: 1600 | Kills: 16. El usuario confirmó previamente el registro en Console. La captura acredita la actualización dinámica y la coherencia de los contadores, pero no demuestra por separado todas las pruebas propuestas (colisiones sin puntos, salida de pantalla, muerte y ausencia de errores durante toda la partida).
+- Commit funcional `46d118b`: Implement HUD, player health display and enemy scoring system. Push confirmado. Recursos TextMeshPro y metadatos incluidos.
+- Commit `5513cd8`: configuración URP. Push confirmado; main sincronizada con origin/main y árbol limpio antes de esta actualización documental.
+
 ## Continuidad actual
-HUD, puntuación, Game Over y reinicio pendientes; después efectos, oleadas, power-ups, jefe, menú y publicación. Build independiente pendiente. Actualización documental pendiente de commit.
+
+Hito 10 implementado y funcionamiento principal verificado. Pendiente completar comprobaciones específicas si no se han realizado, incorporar evidencias al PDF 06 y guardar esta actualización documental. Próximo hito 11: Game Over y reinicio; después efectos, oleadas, power-ups, jefe, menú y publicación. Build independiente pendiente.

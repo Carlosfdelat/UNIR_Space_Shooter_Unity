@@ -2,13 +2,13 @@
 
 Proyecto académico de Carlos Fernández de la Torre — Máster en Diseño y Desarrollo de Videojuegos, UNIR.
 
-Shooter horizontal 2D desarrollado con Unity 6.6, URP y C#. Estado actual: movimiento WASD/flechas, límites de cámara, fondo procedural con tres capas de parallax y disparo doble continuo, generación aleatoria de enemigos, sistema de daño, disparos enemigos y vida del jugador.
+Shooter horizontal 2D desarrollado con Unity 6.6, URP y C#. Estado actual: movimiento WASD/flechas, límites de cámara, fondo procedural con tres capas de parallax y disparo doble continuo, generación aleatoria de enemigos, sistema de daño, disparos enemigos vida del jugador, HUD dinámico y sistema de puntuación.
 
 ## Ejecutar
 Clonar https://github.com/Carlosfdelat/UNIR_Space_Shooter_Unity, abrir la carpeta con Unity Hub usando la versión 6000.6.8f1, abrir Assets/Scenes/GameScene.unity y pulsar Play. La compilación independiente está pendiente de verificar.
 
 ## Documentación
-Consultar REGISTRO_DESARROLLO.md y LICENSE_ASSETS.md. El disparo doble está verificado en el editor (7/7 pruebas). Movimiento, generación y daño de enemigos verificados (19/19 pruebas). Disparos enemigos y vida del jugador verificados (19/19 pruebas). Último commit funcional: `814f50e`. HUD y Game Over pendientes.
+Consultar REGISTRO_DESARROLLO.md y LICENSE_ASSETS.md. El disparo doble está verificado en el editor (7/7 pruebas). Movimiento, generación y daño de enemigos verificados (19/19 pruebas). Disparos enemigos y vida del jugador verificados (19/19 pruebas). HUD dinámico verificado durante una partida: vida 10/100, 1600 puntos y 16 enemigos eliminados. Último commit funcional: `46d118b`; configuración URP: `5513cd8`. Game Over y reinicio pendientes.
 
 ## Controles
 - WASD o flechas: movimiento.
@@ -29,3 +29,7 @@ Consultar REGISTRO_DESARROLLO.md y LICENSE_ASSETS.md. El disparo doble está ver
 - `EnemyShooting.cs`: disparos automáticos con intervalos aleatorios.
 - `PlayerHealth.cs`: vida, daño, invulnerabilidad y muerte.
 - `Assets/Prefabs/EnemyProjectile.prefab`: proyectil hostil.
+
+- `GameManager.cs`: Singleton de escena, puntuación y contador de enemigos abatidos (100 puntos por defecto).
+- `HUDController.cs`: actualización de vida, puntuación y eliminados mediante Slider y TextMeshPro.
+- `HUDCanvas`: interfaz superior adaptable, resolución de referencia 1920 × 1080.
