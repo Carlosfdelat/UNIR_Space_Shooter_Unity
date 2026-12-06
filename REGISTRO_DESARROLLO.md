@@ -66,5 +66,17 @@ Evidencias: capturas reales de selección de láseres, Inspector del proyectil y
 - `ba8a94d`: Add initial project documentation and asset credits (3 archivos, 61 inserciones); push confirmado.
 - `eef3a42`: Implement dual projectile shooting with configurable fire rate and automatic cleanup (8 archivos, 414 inserciones, 12 eliminaciones); push confirmado, main sincronizada con origin/main, árbol limpio. Advertencias LF/CRLF no bloqueantes.
 
-## Continuidad
-Próximo hito: primer enemigo con movimiento de derecha a izquierda. Después, patrones, generación de oleadas, colisiones y daño, disparos enemigos, HUD, power-ups, jefe, menús, audio, limpieza, build e itch.io. Son propuestas pendientes. La compilación independiente y las colisiones de proyectiles aún no se han probado. La actualización documental de este hito está pendiente de commit y push.
+## Hitos 06–07 — Enemigos y daño (06/12/2026)
+
+- Sprite Kenney enemyGreen1 (93 × 84 px), Sprite 2D Single, 100 PPU, pivote central, Full Rect, Bilinear, sin compresión. Enemy contiene EnemyVisual orientado hacia la izquierda.
+- Prefab Enemy: Rigidbody2D cinemático, BoxCollider2D trigger; configuración indicada: Full Kinematic Contacts, Continuous, Interpolate, tamaño 0.84 × 0.93. No se dispone de captura final del Inspector para cotejar todos los valores.
+- EnemyMovement.cs: velocidad inicial 3 unidades/s, MovePosition en FixedUpdate hacia la izquierda, destrucción cuando viewport.x < -0.1.
+- EnemySpawner.cs: intervalo 2 s, margen horizontal 1, vertical 0.6; posición aleatoria en Y y aparición fuera del borde derecho, calculada a partir de la cámara.
+- EnemyHealth.cs: vida inicial configurada en la guía a 2, daño acumulado, protección isDead y destrucción al llegar a cero. Projectile.cs incorpora daño 1 y OnTriggerEnter2D que busca EnemyHealth en el objeto o sus padres y destruye el proyectil al impactar.
+- Incidencia: UnassignedReferenceException por referencia enemyPrefab sin asignar. Se indicó asignar Enemy.prefab desde Project al Inspector de EnemySpawner fuera de Play; las pruebas posteriores fueron correctas.
+- Pruebas confirmadas por el usuario: movimiento 6/6, generación 7/7, daño 6/6. Total 19/19 en el editor. Captura real de Game con tres enemigos y disparo doble; no demuestra por sí sola el daño acumulado.
+- Commit funcional `1f46516`: Implement enemy spawning, movement, collision detection and damage system. 11 archivos, +462/-13; push confirmado, main sincronizada, árbol limpio. Avisos LF/CRLF no bloqueantes.
+- Commit documental anterior `3a8dee3`: Document dual projectile shooting implementation and tests; push confirmado.
+
+## Continuidad actual
+Próximo hito: disparos enemigos y diferenciación de proyectiles aliados/hostiles. Después vida del jugador, HUD, Game Over, efectos, oleadas, power-ups, jefe, menú y publicación. Build independiente pendiente. La presente actualización documental está pendiente de commit y push.
