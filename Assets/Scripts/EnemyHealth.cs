@@ -1,8 +1,13 @@
+
 using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
 {
+    [Header("Vida")]
     [SerializeField] private int maxHealth = 2;
+
+    [Header("Efectos visuales")]
+    [SerializeField] private GameObject explosionPrefab;
 
     private int currentHealth;
     private bool isDead;
@@ -32,6 +37,16 @@ public class EnemyHealth : MonoBehaviour
         if (awardPoints && GameManager.Instance != null)
         {
             GameManager.Instance.RegisterEnemyKill();
+        }
+
+        // Generar la explosion
+        if (explosionPrefab != null)
+        {
+            Instantiate(
+                explosionPrefab,
+                transform.position,
+                Quaternion.identity
+            );
         }
 
         Destroy(gameObject);

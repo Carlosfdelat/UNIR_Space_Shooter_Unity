@@ -2156,6 +2156,7 @@ MonoBehaviour:
   maxHealth: 100
   collisionDamage: 20
   invulnerabilityTime: 0.5
+  explosionPrefab: {fileID: 4835623089039239519, guid: 42d91837050acee4e84d1ed1cb8a936a, type: 3}
 --- !u!61 &1473400594
 BoxCollider2D:
   m_ObjectHideFlags: 0

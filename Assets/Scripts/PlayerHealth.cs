@@ -1,10 +1,15 @@
+
 using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
 {
+    [Header("Vida y daño")]
     [SerializeField] private int maxHealth = 100;
     [SerializeField] private int collisionDamage = 20;
     [SerializeField] private float invulnerabilityTime = 0.5f;
+
+    [Header("Efectos visuales")]
+    [SerializeField] private GameObject explosionPrefab;
 
     private int currentHealth;
     private bool isDead;
@@ -50,10 +55,19 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
-
     void Die()
     {
         isDead = true;
+
+        // Generar la explosion del jugador
+        if (explosionPrefab != null)
+        {
+            Instantiate(
+                explosionPrefab,
+                transform.position,
+                Quaternion.identity
+            );
+        }
 
         gameObject.SetActive(false);
 
