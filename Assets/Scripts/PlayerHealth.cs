@@ -46,9 +46,10 @@ public class PlayerHealth : MonoBehaviour
         if (enemy != null)
         {
             TakeDamage(collisionDamage);
-            enemy.TakeDamage(int.MaxValue);
+            enemy.TakeDamage(int.MaxValue, false);
         }
     }
+
 
     void Die()
     {

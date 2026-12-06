@@ -12,7 +12,7 @@ public class EnemyHealth : MonoBehaviour
         currentHealth = maxHealth;
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage, bool awardPoints = true)
     {
         if (isDead)
             return;
@@ -21,13 +21,19 @@ public class EnemyHealth : MonoBehaviour
 
         if (currentHealth <= 0)
         {
-            Die();
+            Die(awardPoints);
         }
     }
 
-    void Die()
+    void Die(bool awardPoints)
     {
         isDead = true;
+
+        if (awardPoints && GameManager.Instance != null)
+        {
+            GameManager.Instance.RegisterEnemyKill();
+        }
+
         Destroy(gameObject);
     }
 }
