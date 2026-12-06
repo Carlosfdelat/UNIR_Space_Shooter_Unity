@@ -78,5 +78,16 @@ Evidencias: capturas reales de selección de láseres, Inspector del proyectil y
 - Commit funcional `1f46516`: Implement enemy spawning, movement, collision detection and damage system. 11 archivos, +462/-13; push confirmado, main sincronizada, árbol limpio. Avisos LF/CRLF no bloqueantes.
 - Commit documental anterior `3a8dee3`: Document dual projectile shooting implementation and tests; push confirmado.
 
+## Hitos 08–09 — Disparos enemigos y vida (06/12/2026)
+
+- Commit documental previo `0c03786`, push confirmado.
+- EnemyProjectile duplicado del prefab aliado, sprite laserRed06, rotación Z 90°, orden 1, collider trigger. Velocidad 6, vida máxima del proyectil 5 s, daño final indicado 10.
+- ProjectileFaction (Player/Enemy) y hasHit evitan fuego amigo y daño duplicado; OnTriggerEnter2D selecciona EnemyHealth o PlayerHealth según bando.
+- Enemy/SpawnPoint local (-0.5,0,0). EnemyShooting.cs dispara hacia la izquierda con intervalos aleatorios de 1.5 a 3 s, solo con viewport.x entre 0.05 y 0.95.
+- PlayerHealth.cs: vida máxima 100, colisión 20, invulnerabilidad prevista 0.5 s, desactivación al morir y mensaje GAME OVER. Rigidbody2D cinemático y collider trigger en Player. Dimensiones del collider sugeridas 0.75 x 0.99, sin cotejo final.
+- Pruebas confirmadas: disparos enemigos 9/9, vida 10/10. Invulnerabilidad comprobada ampliando temporalmente el intervalo a 5 s; se indicó restaurar 0.5 s, sin confirmación explícita de ese valor final.
+- Evidencia real: Inspector de EnemyProjectile y captura de Game con disparos de ambos bandos. No hay captura de Console para la pérdida de vida; las pruebas se basan en confirmación del usuario.
+- Commit funcional `814f50e`: Implement enemy shooting, projectile factions and player health system. 10 archivos, +537/-26; push confirmado, rama main sincronizada y árbol limpio.
+
 ## Continuidad actual
-Próximo hito: disparos enemigos y diferenciación de proyectiles aliados/hostiles. Después vida del jugador, HUD, Game Over, efectos, oleadas, power-ups, jefe, menú y publicación. Build independiente pendiente. La presente actualización documental está pendiente de commit y push.
+HUD, puntuación, Game Over y reinicio pendientes; después efectos, oleadas, power-ups, jefe, menú y publicación. Build independiente pendiente. Actualización documental pendiente de commit.
