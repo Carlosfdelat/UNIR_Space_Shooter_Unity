@@ -55,8 +55,11 @@ public class PlayerHealth : MonoBehaviour
     {
         isDead = true;
 
-        Debug.Log("GAME OVER");
-
         gameObject.SetActive(false);
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.EndGame();
+        }
     }
 }
