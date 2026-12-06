@@ -1,5 +1,10 @@
-
 using UnityEngine;
+
+public enum ProjectileFaction
+{
+    Player,
+    Enemy
+}
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Projectile : MonoBehaviour
@@ -7,10 +12,14 @@ public class Projectile : MonoBehaviour
     [SerializeField] private float speed = 12f;
     [SerializeField] private float maxLifetime = 5f;
     [SerializeField] private int damage = 1;
+
+    [SerializeField]
+    private ProjectileFaction faction = ProjectileFaction.Player;
+
     private Rigidbody2D rb;
     private Camera mainCamera;
-
     private Vector2 direction = Vector2.right;
+    private bool hasHit = false;
 
     void Awake()
     {
@@ -26,17 +35,6 @@ public class Projectile : MonoBehaviour
     public void SetDirection(Vector2 newDirection)
     {
         direction = newDirection.normalized;
-    }
-    void OnTriggerEnter2D(Collider2D other)
-    {
-        EnemyHealth enemy =
-            other.GetComponentInParent<EnemyHealth>();
-
-        if (enemy != null)
-        {
-            enemy.TakeDamage(damage);
-            Destroy(gameObject);
-        }
     }
 
     void FixedUpdate()
@@ -61,6 +59,37 @@ public class Projectile : MonoBehaviour
             viewport.y > 1.1f)
         {
             Destroy(gameObject);
+        }
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (hasHit)
+            return;
+
+        if (faction == ProjectileFaction.Player)
+        {
+            EnemyHealth enemy =
+                other.GetComponentInParent<EnemyHealth>();
+
+            if (enemy != null)
+            {
+                hasHit = true;
+                enemy.TakeDamage(damage);
+                Destroy(gameObject);
+            }
+        }
+        else if (faction == ProjectileFaction.Enemy)
+        {
+            PlayerHealth player =
+                other.GetComponentInParent<PlayerHealth>();
+
+            if (player != null)
+            {
+                hasHit = true;
+                player.TakeDamage(damage);
+                Destroy(gameObject);
+            }
         }
     }
 }
