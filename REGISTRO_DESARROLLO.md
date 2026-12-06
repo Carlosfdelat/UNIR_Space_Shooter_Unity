@@ -101,6 +101,16 @@ Evidencias: capturas reales de selección de láseres, Inspector del proyectil y
 - Commit funcional `46d118b`: Implement HUD, player health display and enemy scoring system. Push confirmado. Recursos TextMeshPro y metadatos incluidos.
 - Commit `5513cd8`: configuración URP. Push confirmado; main sincronizada con origin/main y árbol limpio antes de esta actualización documental.
 
+## Hito 11 — Game Over y reinicio (06/12/2026)
+
+- Commit documental del HUD `1b3479c`, push confirmado. PDF 06 generado.
+- GameManager incorpora GameState (Playing, GameOver), IsPlaying y protección del registro de puntos tras finalizar. Awake inicializa contadores, restaura Time.timeScale a 1 y oculta el panel. EndGame congela el tiempo, actualiza los textos finales y muestra el panel. RestartGame restaura la escala temporal y recarga la escena activa mediante SceneManager.
+- PlayerHealth.Die desactiva Player y delega en GameManager.EndGame. El HUD permanece activo.
+- GameOverPanel bajo HUDCanvas, stretch con margen superior 100; fondo negro al 60 %. ResultCard centrada de 900 × 700, color previsto #151B2E; título rojo, puntuación D6, eliminados D2 y botón verde de 620 × 120. Referencias del panel y textos confirmadas en captura del Inspector. Botón conectado a RestartGame; reinicio verificado.
+- GameScene registrada en Scene List; se indicó desactivar SampleScene. La captura disponible muestra ambas activadas antes de ese ajuste; el estado final de la lista no está acreditado por captura.
+- Pruebas confirmadas por el usuario: 9/9 de lógica y 13/13 de integración, incluido reinicio repetido, recuperación de vida y contadores, congelación y ausencia de errores rojos. Captura real: HUD 0/100, 000600 y 06; panel final 000600 y 06; Console GAME OVER | Score: 600 | Kills: 6. La captura no acredita por sí sola el reinicio.
+- Commit funcional `24df344`: Implement game state management, game over UI and restart functionality. 4 archivos, +1110/-67. Push confirmado, main sincronizada y árbol limpio. Avisos LF/CRLF no bloqueantes.
+
 ## Continuidad actual
 
-Hito 10 implementado y funcionamiento principal verificado. Pendiente completar comprobaciones específicas si no se han realizado, incorporar evidencias al PDF 06 y guardar esta actualización documental. Próximo hito 11: Game Over y reinicio; después efectos, oleadas, power-ups, jefe, menú y publicación. Build independiente pendiente.
+Hito 11 verificado en editor. Próximo hito 12: explosiones, partículas, impactos y sonido; después oleadas, power-ups, jefe, menú y publicación. Build independiente pendiente. Actualización documental del hito 11 pendiente de commit.
