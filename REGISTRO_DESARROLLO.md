@@ -42,4 +42,29 @@ Incorporar captura real de Game y del Inspector de Starfield. Comprobar la compi
 
 Fecha: 6 de diciembre de 2026. Repositorio: https://github.com/Carlosfdelat/UNIR_Space_Shooter_Unity. Rama main. Commit inicial: `19d71e4` — Initial project: player movement, screen bounds and procedural parallax starfield. Push confirmado; árbol limpio y rama sincronizada con origin/main. Transferencia: 703 objetos, 426,64 KiB. Antes del commit se midieron 649 archivos en Assets, 1,24 MB. Se conservan provisionalmente los recursos gráficos; se revisarán al final. Se configuró .gitignore para excluir carpetas generadas. No se ha confirmado la inclusión de .gitattributes.
 
-Próximo hito: disparo doble con dos SpawnPoint, prefab de proyectil, barra espaciadora, cadencia configurable y eliminación fuera de pantalla. Pendientes posteriores: enemigos, oleadas, colisiones, HUD, mejoras, jefe, menús, audio, compilación y publicación. Son propuestas, no funcionalidades realizadas.
+## Hito 05 — Disparo doble (06/12/2026)
+
+- Sprite Kenney `laserGreen06`, importado como Sprite 2D, Single, 100 PPU, pivote central; orientación Z -90°, material Sprite-Unlit-Default, orden de dibujo previsto 1.
+- `Player/SpawnPoint1` y `Player/SpawnPoint2`: posiciones locales configuradas según la guía (0.1, 0.4, 0) y (0.1, -0.4, 0); no se reajustaron tras la prueba visual.
+- `Assets/Prefabs/PlayerProjectile.prefab`: Box Collider 2D con Is Trigger confirmado; Rigidbody 2D Kinematic, Continuous, Interpolate. Se probó primero un objeto en el centro y luego se retiró de la escena al crear el prefab.
+- `Projectile.cs`: dirección normalizada, velocidad 12 unidades/s, MovePosition en FixedUpdate, destrucción fuera del viewport ampliado y vida máxima 5 s.
+- `PlayerShooting.cs` en Player: referencias al prefab desde Project y a los puntos desde Hierarchy; Input System, Espacio mantenido, intervalo 0.2 s, dos instancias por ráfaga (10 proyectiles/s nominales).
+- Incidencia previa: UnityConnectWebRequestException / Token Exchange failed tras inactividad; el usuario confirmó que el juego funcionaba. No se modificó código por esta incidencia; causa exacta no confirmada.
+- Pruebas confirmadas por el usuario (7/7):
+- Disparo doble simultáneo
+- Disparo continuo al mantener Espacio
+- Movimiento de la nave mientras dispara
+- Proyectiles emitidos conservan su trayectoria al mover la nave
+- Al soltar Espacio cesa la generación
+- Destrucción al abandonar la pantalla
+- Sin errores en Console durante la prueba
+
+Evidencias: capturas reales de selección de láseres, Inspector del proyectil y Game con disparo doble; recogidas en UNIR_Unity_03_Disparo_Doble.pdf. Los scripts del PDF reproducen el código facilitado durante la sesión, sin cotejo directo con los archivos locales.
+
+## Historial Git
+- `19d71e4`: proyecto inicial, movimiento y parallax.
+- `ba8a94d`: Add initial project documentation and asset credits (3 archivos, 61 inserciones); push confirmado.
+- `eef3a42`: Implement dual projectile shooting with configurable fire rate and automatic cleanup (8 archivos, 414 inserciones, 12 eliminaciones); push confirmado, main sincronizada con origin/main, árbol limpio. Advertencias LF/CRLF no bloqueantes.
+
+## Continuidad
+Próximo hito: primer enemigo con movimiento de derecha a izquierda. Después, patrones, generación de oleadas, colisiones y daño, disparos enemigos, HUD, power-ups, jefe, menús, audio, limpieza, build e itch.io. Son propuestas pendientes. La compilación independiente y las colisiones de proyectiles aún no se han probado. La actualización documental de este hito está pendiente de commit y push.
