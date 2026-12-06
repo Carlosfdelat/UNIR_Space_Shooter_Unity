@@ -111,6 +111,19 @@ Evidencias: capturas reales de selección de láseres, Inspector del proyectil y
 - Pruebas confirmadas por el usuario: 9/9 de lógica y 13/13 de integración, incluido reinicio repetido, recuperación de vida y contadores, congelación y ausencia de errores rojos. Captura real: HUD 0/100, 000600 y 06; panel final 000600 y 06; Console GAME OVER | Score: 600 | Kills: 6. La captura no acredita por sí sola el reinicio.
 - Commit funcional `24df344`: Implement game state management, game over UI and restart functionality. 4 archivos, +1110/-67. Push confirmado, main sincronizada y árbol limpio. Avisos LF/CRLF no bloqueantes.
 
+## Hito 12 — Explosiones (06/12/2026)
+
+- Commit documental previo: `48bf291`, push confirmado.
+- EnemyExplosion: duración 0,6 s; vida 0,25–0,6 s; velocidad 2–5; tamaño 0,06–0,18; máximo 100 partículas; ráfaga 40; radio 0,05.
+- PlayerExplosion: duración 1,2 s; vida 0,5–1,2 s; velocidad 2,5–7; tamaño 0,10–0,30; máximo 200 partículas; ráfaga 120; radio 0,15.
+- Ambos: emisión continua cero, Circle, Simulation Space World, Delta Time Unscaled, Stop Action Destroy, Play On Awake, Always Simulate, material ParticlesUnlit, orden 10. Gradiente amarillo a rojo, alfa decreciente y tamaño decreciente.
+- EnemyHealth instancia el prefab al morir, incluso por colisión sin puntos; la salida de pantalla no genera explosión. PlayerHealth instancia antes de desactivar Player y llamar a EndGame. Las partículas continúan durante Time.timeScale = 0.
+- Pruebas de enemigo (8/8): explosión por disparos, colores, expansión y desaparición, +100 puntos, colisión sin puntos, salida sin explosión, limpieza de clones, ausencia de errores.
+- Pruebas de jugador (8/8): explosión al llegar a cero, mayor tamaño, animación durante congelación, desaparición progresiva, limpieza de clones, resultados correctos, reinicio y ausencia de errores.
+- Se eliminó el prefab duplicado de Assets tras verificar que Enemy.prefab referencia el GUID 188b053e319948141bca9041ca63097c y que no se encontraron referencias al duplicado en archivos prefab, unity y asset.
+- Commit funcional `6e3044b`: Implement enemy and player particle explosion effects. 8 archivos, +4691/-2; push confirmado y árbol limpio.
+- Se descartan partículas de impacto; parpadeo opcional. Se conserva Game Over inmediato. Pruebas confirmadas por el usuario en editor, no en build independiente.
+
 ## Continuidad actual
 
-Hito 11 verificado en editor. Próximo hito 12: explosiones, partículas, impactos y sonido; después oleadas, power-ups, jefe, menú y publicación. Build independiente pendiente. Actualización documental del hito 11 pendiente de commit.
+Hito 12 parcial: explosiones terminadas. Próximo paso: sonido y música; después oleadas, power-ups, jefe final con FSM, menú, build Windows, itch.io, vídeo y memoria. Commit documental pendiente.
