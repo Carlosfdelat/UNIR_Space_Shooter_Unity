@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,6 +13,10 @@ public class PlayerShooting : MonoBehaviour
 
     void Update()
     {
+        if (GameManager.Instance != null &&
+            !GameManager.Instance.IsPlaying)
+            return;
+
         Keyboard keyboard = Keyboard.current;
 
         if (keyboard == null)
@@ -31,6 +34,9 @@ public class PlayerShooting : MonoBehaviour
     {
         CreateProjectile(spawnPoint1);
         CreateProjectile(spawnPoint2);
+
+        // Reproducir un sonido por cada ráfaga.
+        AudioManager.Instance?.PlayPlayerShoot();
     }
 
     void CreateProjectile(Transform spawnPoint)

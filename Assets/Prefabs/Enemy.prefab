@@ -275,5 +275,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyShooting
   projectilePrefab: {fileID: 7806519164467849422, guid: 1b654475fa912034083ab22d1b9805a4, type: 3}
   spawnPoint: {fileID: 5055689663675696138}
-  minFireInterval: 1.5
-  maxFireInterval: 3
+  minFireInterval: 0.2
+  maxFireInterval: 0.5

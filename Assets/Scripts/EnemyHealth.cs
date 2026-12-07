@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
@@ -39,7 +38,7 @@ public class EnemyHealth : MonoBehaviour
             GameManager.Instance.RegisterEnemyKill();
         }
 
-        // Generar la explosion
+        // Generar la explosion.
         if (explosionPrefab != null)
         {
             Instantiate(
@@ -48,6 +47,9 @@ public class EnemyHealth : MonoBehaviour
                 Quaternion.identity
             );
         }
+
+        // Reproducir el sonido de explosion.
+        AudioManager.Instance?.PlayEnemyExplosion();
 
         Destroy(gameObject);
     }

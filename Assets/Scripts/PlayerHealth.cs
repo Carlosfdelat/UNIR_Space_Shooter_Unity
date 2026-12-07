@@ -1,9 +1,8 @@
-
 using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
 {
-    [Header("Vida y daño")]
+    [Header("Vida y dano")]
     [SerializeField] private int maxHealth = 100;
     [SerializeField] private int collisionDamage = 20;
     [SerializeField] private float invulnerabilityTime = 0.5f;
@@ -59,7 +58,7 @@ public class PlayerHealth : MonoBehaviour
     {
         isDead = true;
 
-        // Generar la explosion del jugador
+        // Generar la explosion del jugador.
         if (explosionPrefab != null)
         {
             Instantiate(
@@ -68,6 +67,9 @@ public class PlayerHealth : MonoBehaviour
                 Quaternion.identity
             );
         }
+
+        // Reproducir el sonido de explosion.
+        AudioManager.Instance?.PlayPlayerExplosion();
 
         gameObject.SetActive(false);
 

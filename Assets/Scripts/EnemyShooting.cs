@@ -19,13 +19,17 @@ public class EnemyShooting : MonoBehaviour
 
     void Update()
     {
+        if (GameManager.Instance != null &&
+            !GameManager.Instance.IsPlaying)
+            return;
+
         if (mainCamera == null)
             return;
 
         Vector3 viewport =
             mainCamera.WorldToViewportPoint(transform.position);
 
-        // Disparar únicamente dentro de la pantalla.
+        // Disparar solamente dentro de la pantalla.
         if (viewport.x < 0.05f || viewport.x > 0.95f)
             return;
 
@@ -55,5 +59,8 @@ public class EnemyShooting : MonoBehaviour
         );
 
         projectile.SetDirection(Vector2.left);
+
+        // Reproducir sonido del disparo enemigo.
+        AudioManager.Instance?.PlayEnemyShoot();
     }
 }
