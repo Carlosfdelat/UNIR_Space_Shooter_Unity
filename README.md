@@ -41,3 +41,8 @@ Consultar REGISTRO_DESARROLLO.md y LICENSE_ASSETS.md. El disparo doble está ver
 - `MusicManager`: AudioSource independiente, Play On Awake, Loop, volumen 0.20; importación Vorbis con Streaming.
 - Aparición de enemigos: 0.8 s; disparo enemigo: 0.2–0.5 s; jugador: 0.2 s, dos proyectiles por ráfaga.
 - Efectos Kenney Sci-fi Sounds; verificar licencia del paquete y título, autor y licencia de la pista musical antes de publicar.
+
+- Game Over screen with final score, enemy kill
+  count, restart and exit buttons.
+- Exit functionality supported in both Unity
+  Editor and standalone builds.

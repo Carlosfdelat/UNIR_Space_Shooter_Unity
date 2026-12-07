@@ -138,3 +138,15 @@ Evidencias: capturas reales de selección de láseres, Inspector del proyectil y
 ## Continuidad actual
 
 Hito 12 completo en editor. Próximo paso: oleadas y dificultad progresiva, después power-ups, jefe final con FSM, menú, build Windows, itch.io, vídeo y memoria. Commit documental pendiente. Confirmar créditos de audio antes de distribuir.
+
+## 07/12/2026 - Botón de salida
+
+- Incorporación del botón SALIR al panel Game Over.
+- Ajuste de posiciones y dimensiones de la interfaz.
+- Personalización de los colores del botón.
+- Implementación del método ExitGame() en GameManager.
+- Compilación condicional mediante UNITY_EDITOR.
+- Prueba satisfactoria de reinicio y salida en el editor.
+- Pendiente de verificar la salida en el ejecutable.
+
+Commit: 3f0b623
