@@ -124,6 +124,17 @@ Evidencias: capturas reales de selección de láseres, Inspector del proyectil y
 - Commit funcional `6e3044b`: Implement enemy and player particle explosion effects. 8 archivos, +4691/-2; push confirmado y árbol limpio.
 - Se descartan partículas de impacto; parpadeo opcional. Se conserva Game Over inmediato. Pruebas confirmadas por el usuario en editor, no en build independiente.
 
+## Hito 12 — Segunda fase: audio y equilibrado (07/12/2026)
+
+- Commit documental previo `7f18dd9`, push confirmado.
+- AudioManager.cs: Singleton de escena con AudioSource 2D, PlayOneShot y volumen general SFX inicial 0.7. Reproduce una vez por ráfaga del jugador, por disparo enemigo y por muerte de cada nave. El sonido no depende de la supervivencia de la nave. PowerUp queda preparado, sin integración funcional todavía.
+- Recursos OGG de Kenney: laserSmall_000 → PlayerShoot; laserRetro_002 → EnemyShoot; explosionCrunch_001 → EnemyExplosion; explosionCrunch_004 → PlayerExplosion; forceField_000 → PowerUp. Licencia del paquete pendiente de cotejo documental.
+- MusicManager independiente: BackgroundMusic.mp3, Play On Awake, Loop, volumen 0.20, Spatial Blend 0. Importación Vorbis, Streaming indicado y funcionamiento posterior confirmado por el usuario. La causa inicial de la interrupción del bucle no se aisló. Título, autor y licencia de la pista descargada pendientes de confirmación.
+- Equilibrado iterativo: intervalo de aparición 2 → 0.8 s; intervalo enemigo 1.5–3 → 0.4–0.8 → 0.2–0.5 s. Se propuso reducir cadencia del jugador a 0.35 s, pero el usuario confirmó que no fue necesario: se mantiene 0.2 s. Se propuso reducir escala de volumen enemigo de 0.35 a 0.10; valor final no cotejado directamente en código.
+- Pruebas de audio confirmadas (8/8): compilación, disparo jugador, disparo enemigo, explosión enemiga, explosión jugador, continuidad sonora durante Game Over, volumen aceptable y reinicio. Música y jugabilidad posterior confirmadas por el usuario. No se ha probado build independiente.
+- Commit funcional `a6f5482`: Add sound effects, background music and rebalance enemy difficulty. 22 archivos, +527/-12; push confirmado, main sincronizada con origin/main y árbol limpio. Advertencias LF/CRLF no bloqueantes.
+- Evidencias: capturas reales de MusicManager, importación MP3 y prefab Enemy (fase intermedia 0.4–0.8 s); los valores posteriores se basan en la prueba comunicada por el usuario.
+
 ## Continuidad actual
 
-Hito 12 parcial: explosiones terminadas. Próximo paso: sonido y música; después oleadas, power-ups, jefe final con FSM, menú, build Windows, itch.io, vídeo y memoria. Commit documental pendiente.
+Hito 12 completo en editor. Próximo paso: oleadas y dificultad progresiva, después power-ups, jefe final con FSM, menú, build Windows, itch.io, vídeo y memoria. Commit documental pendiente. Confirmar créditos de audio antes de distribuir.
