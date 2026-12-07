@@ -1,15 +1,28 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerShooting : MonoBehaviour
 {
+    [Header("Proyectil")]
     [SerializeField] private Projectile projectilePrefab;
+
+    [Header("Puntos de disparo")]
+    [SerializeField] private Transform spawnPointCenter;
     [SerializeField] private Transform spawnPoint1;
     [SerializeField] private Transform spawnPoint2;
 
+    [Header("Configuracion de disparo")]
     [SerializeField] private float fireInterval = 0.2f;
 
     private float nextFireTime = 0f;
+    private float doubleShotEndTime = 0f;
+
+    public bool IsDoubleShotActive =>
+        Time.time < doubleShotEndTime;
+
+    public float DoubleShotRemainingTime =>
+        Mathf.Max(0f, doubleShotEndTime - Time.time);
 
     void Update()
     {
@@ -32,10 +45,17 @@ public class PlayerShooting : MonoBehaviour
 
     void Shoot()
     {
-        CreateProjectile(spawnPoint1);
-        CreateProjectile(spawnPoint2);
+        if (IsDoubleShotActive)
+        {
+            CreateProjectile(spawnPoint1);
+            CreateProjectile(spawnPoint2);
+        }
+        else
+        {
+            CreateProjectile(spawnPointCenter);
+        }
 
-        // Reproducir un sonido por cada ráfaga.
+        // Un sonido por cada rafaga.
         AudioManager.Instance?.PlayPlayerShoot();
     }
 
@@ -48,5 +68,10 @@ public class PlayerShooting : MonoBehaviour
         );
 
         projectile.SetDirection(Vector2.right);
+    }
+
+    public void ActivateDoubleShot(float duration)
+    {
+        doubleShotEndTime = Time.time + duration;
     }
 }

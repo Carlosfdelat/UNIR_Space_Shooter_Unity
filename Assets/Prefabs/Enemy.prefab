@@ -261,6 +261,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 2
   explosionPrefab: {fileID: 4835623089039239519, guid: 188b053e319948141bca9041ca63097c, type: 3}
+  powerUpPrefabs:
+  - {fileID: 2810579789443493810, guid: 196aee3fab3f3574f8fae82a79ea2833, type: 3}
+  powerUpDropChance: 0.15
 --- !u!114 &8804206000627658775
 MonoBehaviour:
   m_ObjectHideFlags: 0

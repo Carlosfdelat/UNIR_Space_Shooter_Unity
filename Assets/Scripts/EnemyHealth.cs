@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
@@ -7,6 +8,12 @@ public class EnemyHealth : MonoBehaviour
 
     [Header("Efectos visuales")]
     [SerializeField] private GameObject explosionPrefab;
+
+    [Header("Power-ups")]
+    [SerializeField] private PowerUp[] powerUpPrefabs;
+
+    [Range(0f, 1f)]
+    [SerializeField] private float powerUpDropChance = 0.15f;
 
     private int currentHealth;
     private bool isDead;
@@ -33,9 +40,14 @@ public class EnemyHealth : MonoBehaviour
     {
         isDead = true;
 
-        if (awardPoints && GameManager.Instance != null)
+        if (awardPoints)
         {
-            GameManager.Instance.RegisterEnemyKill();
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.RegisterEnemyKill();
+            }
+
+            TryDropPowerUp();
         }
 
         // Generar la explosion.
@@ -52,5 +64,31 @@ public class EnemyHealth : MonoBehaviour
         AudioManager.Instance?.PlayEnemyExplosion();
 
         Destroy(gameObject);
+    }
+
+    void TryDropPowerUp()
+    {
+        if (powerUpPrefabs == null ||
+            powerUpPrefabs.Length == 0)
+            return;
+
+        if (powerUpDropChance <= 0f)
+            return;
+
+        if (Random.value > powerUpDropChance)
+            return;
+
+        int index = Random.Range(0, powerUpPrefabs.Length);
+
+        PowerUp selectedPowerUp = powerUpPrefabs[index];
+
+        if (selectedPowerUp != null)
+        {
+            Instantiate(
+                selectedPowerUp,
+                transform.position,
+                Quaternion.identity
+            );
+        }
     }
 }
